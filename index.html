@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f2e8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="掼蛋记牌">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>掼蛋记牌</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="level-screen" id="levelScreen" aria-labelledby="appTitle">
+        <div class="brand-row">
+          <div class="mini-deck" aria-hidden="true">
+            <span>J</span>
+            <span>Q</span>
+            <span>K</span>
+            <span>A</span>
+          </div>
+          <p class="eyebrow">掼蛋辅助</p>
+        </div>
+
+        <h1 id="appTitle">记住大牌，出牌更稳</h1>
+
+        <form class="level-form" id="levelForm">
+          <fieldset>
+            <legend>当前打到几级</legend>
+            <div class="level-grid" id="levelGrid"></div>
+          </fieldset>
+
+          <button class="primary-action" type="submit">开始记牌</button>
+        </form>
+      </section>
+
+      <section class="tracker-screen hidden" id="trackerScreen" aria-labelledby="trackerTitle">
+        <header class="tracker-header">
+          <div>
+            <p class="eyebrow">当前级牌</p>
+            <h2 id="trackerTitle">打到 <span id="currentLevelLabel"></span></h2>
+          </div>
+          <button class="icon-button" id="changeLevelButton" type="button" aria-label="重新选择级牌" title="重新选择级牌">
+            <span aria-hidden="true">↺</span>
+          </button>
+        </header>
+
+        <div class="status-strip" id="statusStrip"></div>
+
+        <section class="card-section" aria-labelledby="kingsTitle">
+          <h3 id="kingsTitle">王</h3>
+          <div class="card-grid card-grid-compact" id="jokerGrid"></div>
+        </section>
+
+        <section class="card-section" aria-labelledby="levelTitle">
+          <h3 id="levelTitle">级牌</h3>
+          <div class="card-grid card-grid-level" id="levelCardsGrid"></div>
+        </section>
+
+        <section class="card-section" aria-labelledby="honorsTitle">
+          <h3 id="honorsTitle">J - A</h3>
+          <div class="card-grid" id="honorGrid"></div>
+        </section>
+
+        <nav class="bottom-bar" aria-label="本局操作">
+          <button class="secondary-action" id="undoButton" type="button">撤销</button>
+          <button class="secondary-action danger" id="resetButton" type="button">重置本局</button>
+        </nav>
+      </section>
+    </main>
+
+    <template id="counterTemplate">
+      <article class="counter-card">
+        <button class="count-hit" type="button">
+          <span class="card-rank"></span>
+          <span class="card-suit"></span>
+          <span class="remaining"></span>
+        </button>
+        <button class="restore-button" type="button" aria-label="">+</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
