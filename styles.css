@@ -411,6 +411,11 @@ legend {
   color: var(--red);
 }
 
+.secondary-action.danger.confirming {
+  background: var(--red);
+  color: white;
+}
+
 @media (min-width: 440px) {
   .card-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

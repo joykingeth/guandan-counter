@@ -15,12 +15,15 @@ const counterTemplate = document.querySelector("#counterTemplate");
 const undoButton = document.querySelector("#undoButton");
 const resetButton = document.querySelector("#resetButton");
 const changeLevelButton = document.querySelector("#changeLevelButton");
+const RESET_CONFIRM_MS = 3000;
 
 let state = {
   level: "6",
   cards: {},
   history: []
 };
+let resetConfirmTimer = null;
+let resetPending = false;
 
 function createInitialCards(level) {
   const cards = {
@@ -169,6 +172,18 @@ function render() {
   undoButton.disabled = state.history.length === 0;
 }
 
+function clearResetConfirmation() {
+  resetPending = false;
+  resetButton.textContent = "重置本局";
+  resetButton.classList.remove("confirming");
+  resetButton.setAttribute("aria-label", "重置本局");
+
+  if (resetConfirmTimer) {
+    clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = null;
+  }
+}
+
 function startLevel(level) {
   state = {
     level,
@@ -215,7 +230,21 @@ function undo() {
 }
 
 function resetCurrentGame() {
+  clearResetConfirmation();
   startLevel(state.level);
+}
+
+function requestResetConfirmation() {
+  if (resetPending) {
+    resetCurrentGame();
+    return;
+  }
+
+  resetPending = true;
+  resetButton.textContent = "确认重置";
+  resetButton.classList.add("confirming");
+  resetButton.setAttribute("aria-label", "再次点击确认重置本局");
+  resetConfirmTimer = setTimeout(clearResetConfirmation, RESET_CONFIRM_MS);
 }
 
 levelForm.addEventListener("submit", (event) => {
@@ -225,8 +254,11 @@ levelForm.addEventListener("submit", (event) => {
 });
 
 undoButton.addEventListener("click", undo);
-resetButton.addEventListener("click", resetCurrentGame);
-changeLevelButton.addEventListener("click", showLevelPicker);
+resetButton.addEventListener("click", requestResetConfirmation);
+changeLevelButton.addEventListener("click", () => {
+  clearResetConfirmation();
+  showLevelPicker();
+});
 
 const savedState = loadState();
 if (savedState) {

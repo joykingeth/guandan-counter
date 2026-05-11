@@ -1,4 +1,4 @@
-const CACHE_NAME = "guandan-counter-v1";
+const CACHE_NAME = "guandan-counter-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
